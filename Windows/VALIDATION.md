@@ -7,10 +7,10 @@ The port was developed against upstream commit `542e58f93466b99c107f18fe5463ad2d
 | Suite | Checks | Coverage |
 | --- | ---: | --- |
 | `QuotaDock.Core.Tests` | 25 | Legacy/grouped decoding, quota boundaries, fitting windows and gaps, reset handling, blocked forecasts, alert deduplication, ledger compatibility/retention and persistence. |
-| `QuotaDock.Bridge.Tests` | 30 | Fake helper transport, split Unicode, concurrent requests, timeouts/cancellation, account changes, unsupported auth kinds, atomic auth import, process cleanup, fifteen-second recovery after transient failure, idle helper exit and session refresh. |
+| `QuotaDock.Bridge.Tests` | 32 | Registered Store helper discovery without PATH or parent-directory enumeration, fake helper transport, split Unicode, concurrent requests, timeouts/cancellation, account changes, unsupported auth kinds, atomic auth import, process cleanup, fifteen-second recovery after transient failure, idle helper exit and session refresh. |
 | `QuotaDock --self-test` | 22 | Dock geometry and DPI, animation completion/interruption/reduced-motion path, desktop backend decisions and malformed IDs, multilingual controls, synthetic chart rendering, RTL geometry, first left-click targets at multiple client sizes and native mouse-message dispatch. |
 
-All 77 checks passed locally. Core and bridge tests are executable console projects without third-party test frameworks. UI tests use isolated synthetic data and offscreen rendering; they do not query a real account. Real account tests are opt-in with `Windows/build.ps1 -LiveTest` and must not run on CI with stored credentials.
+All 79 checks passed locally. Core and bridge tests are executable console projects without third-party test frameworks. UI tests use isolated synthetic data and offscreen rendering; they do not query a real account. Real account tests are opt-in with `Windows/build.ps1 -LiveTest` and must not run on CI with stored credentials.
 
 ## Desktop checks
 

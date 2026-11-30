@@ -25,6 +25,9 @@ public static class AgentRuntime
             foreach (var arch in new[] { "x86_64-pc-windows-msvc", "aarch64-pc-windows-msvc" })
                 foreach (var vendor in new[] { "vendor", Path.Combine("node_modules", "@openai", arch.StartsWith("x86") ? "codex-win32-x64" : "codex-win32-arm64", "vendor") })
                     candidates.Add(Path.Combine(root, vendor, arch, "codex", "codex.exe"));
+        candidates.AddRange(RegisteredCodexRuntime.HelperCandidates(RegisteredCodexRuntime.InstallationPaths()));
+        var known=candidates.FirstOrDefault(p=>!string.IsNullOrWhiteSpace(p)&&File.Exists(p));
+        if(known is not null)return known;
         // Microsoft Store installation paths change with app updates. A protected directory can be
         // unreadable; discovery must still work with PATH or an explicitly configured executable.
         try

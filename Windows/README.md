@@ -13,7 +13,7 @@
 
 解压 ZIP 后运行 `QuotaDock.exe`。这是 Windows x64 的自包含发布，不需要另外安装 .NET 运行时；运行仍需要本机可执行的 Codex helper。便携指程序无需安装，设置和历史数据仍保存在当前用户的本地应用数据目录。
 
-helper 的查找顺序包括 `QUOTADOCK_CODEX_PATH`、`CODEX_BINARY_PATH`、程序旁的 `Helpers/codex.exe`、`PATH`，以及常见的 Codex 桌面版、npm 和 Microsoft Store 安装位置。没有找到时，可明确指定路径：
+helper 的查找顺序包括 `QUOTADOCK_CODEX_PATH`、`CODEX_BINARY_PATH`、程序旁的 `Helpers/codex.exe`、`PATH`，以及常见的 Codex 桌面版、npm 安装位置。Microsoft Store 版本通过当前用户注册的应用包接口定位，不要求普通桌面进程拥有命令行 PATH 或列出受保护的 WindowsApps 目录；商店版更新后会重新解析版本路径。没有找到时，可明确指定路径：
 
 ```powershell
 $env:QUOTADOCK_CODEX_PATH = 'C:\实际安装目录\codex.exe'

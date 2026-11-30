@@ -239,7 +239,8 @@ public sealed class DockForm : Form
             var title=monitor.Stage switch { QuotaStage.Waking=>"wakingTitle",QuotaStage.AwaitingSignIn or QuotaStage.Authorizing=>"signInTitle",QuotaStage.Stalled=>"failedTitle",_=>"primingTitle" };
             var detail=monitor.Stage switch { QuotaStage.Waking=>"wakingDetail",QuotaStage.AwaitingSignIn or QuotaStage.Authorizing=>"signInDetail",QuotaStage.Stalled=>"failedDetail",_=>"primingDetail" };
             Write(g,Localization.Text(title),14,57,252,24,12,FontStyle.Bold,t.Text,StringAlignment.Center);
-            Write(g,Localization.Text(detail),14,82,252,33,9,FontStyle.Regular,t.Muted,StringAlignment.Center);
+            var explanation=monitor.Stage==QuotaStage.Stalled && !string.IsNullOrWhiteSpace(monitor.FailureText)?monitor.FailureText:Localization.Text(detail);
+            Write(g,explanation,14,82,252,33,9,FontStyle.Regular,t.Muted,StringAlignment.Center);
         } else for(int i=0;i<windows.Length;i++) {
             var w=windows[i]; float y=39+i*48; var c=Accent(w,t);
             Write(g,Localization.RowLabel(w.SpanMinutes),13,y,145,20,10,FontStyle.Bold,t.Text);

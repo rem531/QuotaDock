@@ -9,6 +9,13 @@ if (args.Contains("--fake"))
     await FakeServer(args[Array.IndexOf(args, "--fake") + 1]);
     return 0;
 }
+if(args.Contains("--registered-runtime"))
+{
+    var roots=RegisteredCodexRuntime.InstallationPaths();
+    var helpers=RegisteredCodexRuntime.HelperCandidates(roots).ToArray();
+    Console.WriteLine(JsonSerializer.Serialize(new {RegisteredPackages=roots.Count,RegisteredHelpers=helpers}));
+    return helpers.Length>0?0:1;
+}
 if (args.Contains("--live"))
 {
     var result = await QuotaDiagnostic.RunAsync();
@@ -60,6 +67,11 @@ QuotaBridgeOptions Options(string scenario = "normal", int timeoutMs = 5000)
 
 try
 {
+    var storeRoot=Path.Combine(scratch,"registered-store-package");
+    var storeHelper=Path.Combine(storeRoot,"app","resources","codex.exe");
+    Directory.CreateDirectory(Path.GetDirectoryName(storeHelper)!);File.WriteAllText(storeHelper,"fixture-only");
+    Check(RegisteredCodexRuntime.HelperCandidates([Path.Combine(scratch,"missing"),storeRoot]).SequenceEqual([storeHelper]),"registered Store helper resolves by exact package path without PATH or parent enumeration");
+    Check(RegisteredCodexRuntime.InstallationPaths().All(Path.IsPathFullyQualified),"registered package lookup returns absolute paths or an empty list without throwing");
     using (var bridge = new QuotaBridge(Options()))
     {
         var notice = new TaskCompletionSource<QuotaNotice>(TaskCreationOptions.RunContinuationsAsynchronously);
